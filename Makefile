@@ -4,19 +4,28 @@
 
 # Format, verify and test the Go tools and agent file index.
 .DEFAULT_GOAL := help
-.PHONY: fix git-hooks help test verify
+.PHONY: custom-gcl fix git-hooks help test verify
 
-fix:
-	@go tool golangci-lint fmt
-	@go tool golangci-lint run --show-stats=false --fix ./...
+custom-gcl:
+	@version=$$(go list -m -f '{{.Version}}' github.com/golangci/golangci-lint/v2) || exit 1; \
+	want=$$(uv run --locked python -c 'import hashlib, pathlib, sys; print(hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes() + "\n".join(sys.argv[2:]).encode()).hexdigest())' .custom-gcl.yml "$$version" "$$(go env GOVERSION)") || exit 1; \
+	binary=custom-gcl; if [ "$$(go env GOOS)" = windows ]; then binary=custom-gcl.exe; fi; \
+	if [ -x "$$binary" ] && [ "$$want" = "$$(cat .custom-gcl.sha 2>/dev/null)" ]; then exit 0; fi; \
+	echo 'Building custom-gcl with idiomcheck, methodfilecheck, and commentcheck...'; \
+	go tool golangci-lint custom --version "$$version" && echo "$$want" > .custom-gcl.sha
+
+fix: custom-gcl
+	@./custom-gcl fmt
+	@./custom-gcl run --show-stats=false --fix ./...
 	@uv run --locked ruff check --quiet --fix scripts
 	@uv run --locked ruff format scripts >/dev/null
 	@uv run --locked python scripts/update_agents_file_index.py
 
-verify:
+verify: custom-gcl
 	@go mod tidy -diff
 	@go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
-	@go tool golangci-lint run --show-stats=false ./...
+	@./custom-gcl config verify
+	@./custom-gcl run --show-stats=false ./...
 	@go test -run '^$$' ./...
 	@go tool addlicense -ignore default_config.yml -ignore '**/testdata/**' -ignore pyproject.toml -ignore '.venv/**' -ignore '.ruff_cache/**' -check .
 	@uv run --locked python scripts/lint_binaries.py

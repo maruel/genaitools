@@ -14,6 +14,7 @@ linters:
     - bidichk
     - bodyclose
     - canonicalheader
+    - commentcheck
     - contextcheck
     - copyloopvar
     - dupl
@@ -38,6 +39,7 @@ linters:
     - gosec
     - gosmopolitan
     - grouper
+    - idiomcheck
     - iface
     - importas
     - inamedparam
@@ -45,6 +47,7 @@ linters:
     - iotamixing
     - loggercheck
     - makezero
+    - methodfilecheck
     - mirror
     - modernize
     - musttag
@@ -72,6 +75,19 @@ linters:
     - wastedassign
     - whitespace
   settings:
+    custom:
+      commentcheck:
+        type: module
+        description: Exported declarations need attached comments starting with their name.
+        settings: {}
+      idiomcheck:
+        type: module
+        description: Test and set idioms of the owner's Go rules.
+        settings: {}
+      methodfilecheck:
+        type: module
+        description: Methods belong in the same file as their receiver type.
+        settings: {}
     exhaustive:
       default-signifies-exhaustive: true
     gocritic:
