@@ -8,7 +8,7 @@ package genaitools
 
 import (
 	"context"
-	"encoding/json"
+	jsonv1 "encoding/json"
 	"os"
 	"regexp"
 	"strconv"
@@ -31,8 +31,8 @@ func TestArithmetic(t *testing.T) {
 		tests := []struct {
 			name      string
 			operation string
-			first     json.Number
-			second    json.Number
+			first     jsonv1.Number
+			second    jsonv1.Number
 			expected  string
 			expectErr bool
 			errSubstr string

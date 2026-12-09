@@ -7,7 +7,9 @@ package genaitools
 
 import (
 	"context"
-	"encoding/json"
+	// encoding/json/v2 has no number type. It decodes a JSON number or numeric
+	// string into the v1 Number type verbatim, keeping integer precision.
+	jsonv1 "encoding/json"
 	"fmt"
 	"math"
 	"strconv"
@@ -28,9 +30,9 @@ var Arithmetic = genai.ToolDef{
 }
 
 type calculateArgs struct {
-	Operation    string      `json:"operation" jsonschema:"enum=addition,enum=subtraction,enum=multiplication,enum=division"`
-	FirstNumber  json.Number `json:"first_number" jsonschema:"type=number"`
-	SecondNumber json.Number `json:"second_number" jsonschema:"type=number"`
+	Operation    string        `json:"operation" jsonschema:"enum=addition,enum=subtraction,enum=multiplication,enum=division"`
+	FirstNumber  jsonv1.Number `json:"first_number" jsonschema:"type=number"`
+	SecondNumber jsonv1.Number `json:"second_number" jsonschema:"type=number"`
 }
 
 func doArithmetic(ctx context.Context, args *calculateArgs) (string, error) {
