@@ -23,7 +23,11 @@ import (
 )
 
 func TestArithmetic(t *testing.T) {
+	t.Parallel()
+
 	t.Run("unittest", func(t *testing.T) {
+		t.Parallel()
+
 		tests := []struct {
 			name      string
 			operation string
@@ -63,6 +67,8 @@ func TestArithmetic(t *testing.T) {
 
 			// Run each test in a subtest
 			t.Run(testName, func(t *testing.T) {
+				t.Parallel()
+
 				ctx := t.Context()
 				// Create the args for the callback
 				args := &calculateArgs{
@@ -110,6 +116,8 @@ func TestArithmetic(t *testing.T) {
 		}
 	})
 	t.Run("smoketest", func(t *testing.T) {
+		t.Parallel()
+
 		ctx := t.Context()
 		// Pin the recorded model so provider defaults do not invalidate replay.
 		popts := []genai.ProviderOption{genai.ProviderOptionModel("qwen-3-235b-a22b-instruct-2507"), genai.ProviderOptionTransportWrapper(httprecord.Wrap(t))}
@@ -137,6 +145,8 @@ func TestArithmetic(t *testing.T) {
 }
 
 func TestGetTodayClockTime(t *testing.T) {
+	t.Parallel()
+
 	ctx := t.Context()
 	before := time.Now()
 
