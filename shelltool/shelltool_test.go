@@ -97,9 +97,9 @@ func TestGetSandbox(t *testing.T) {
 			t.Run("network", func(t *testing.T) {
 				t.Parallel()
 
-				script := "curl -sS ifconfig.co\n"
+				script := "curl -sS https://checkip.amazonaws.com\n"
 				if runtime.GOOS == "windows" {
-					script = "(Invoke-WebRequest -Uri https://ifconfig.co -UserAgent curl).Content\n"
+					script = "(Invoke-WebRequest -Uri https://checkip.amazonaws.com).Content\n"
 				}
 				out, err := runScript(t, opts, script)
 				got := strings.TrimSpace(out)
