@@ -3,9 +3,10 @@
 # that can be found in the LICENSE file.
 
 # Run cross-platform checks with shared setup, coverage and generation gates.
-
-on: [push, pull_request]
-name: Run checks
+name: CI
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
 jobs:
   # Shell sandbox implementations differ on Linux, macOS and Windows.
   check:
@@ -78,12 +79,7 @@ jobs:
           fi
 
   codeql:
-    name: "codeql: ${{matrix.os}}"
-    runs-on: "${{matrix.os}}"
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest]
+    runs-on: ubuntu-latest
     permissions:
       security-events: write
     steps:

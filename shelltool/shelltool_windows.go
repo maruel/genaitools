@@ -169,7 +169,7 @@ func runWithAppContainer(cmdLine string, allowNetwork bool) (string, error) {
 		secCaps := SecurityCapabilities{
 			AppContainerSid: appContainerSid,
 			Capabilities:    &sidAndAttrs[0],
-			CapabilityCount: uint32(len(sidAndAttrs)),
+			CapabilityCount: uint32(len(sidAndAttrs)), //nolint:gosec // Fixed short list of capabilities.
 		}
 		attrListCtr, err2 := setupAppContainerAttributes(&secCaps)
 		if err2 != nil {
@@ -226,9 +226,8 @@ func runWithAppContainer(cmdLine string, allowNetwork bool) (string, error) {
 	return stdout, err
 }
 
-func createPipe() (windows.Handle, windows.Handle, error) {
+func createPipe() (r, w windows.Handle, err error) {
 	sa := windows.SecurityAttributes{Length: uint32(unsafe.Sizeof(windows.SecurityAttributes{})), InheritHandle: 1}
-	var r, w windows.Handle
 	if err := windows.CreatePipe(&r, &w, &sa, 0); err != nil {
 		return 0, 0, fmt.Errorf("CreatePipe failed: %w", err)
 	}
