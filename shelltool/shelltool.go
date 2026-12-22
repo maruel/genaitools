@@ -2,6 +2,8 @@
 // Use of this source code is governed under the Apache License, Version 2.0
 // that can be found in the LICENSE file.
 
+// Shell tool entry point: per-OS sandbox selection, network toggle, script temp file
+
 // Package shelltool makes a sandboxed shell available as a tool to the LLM.
 package shelltool
 

@@ -2,6 +2,8 @@
 // Use of this source code is governed under the Apache License, Version 2.0
 // that can be found in the LICENSE file.
 
+// Built-in tools: arithmetic calculator, current date and clock time
+
 // Package genaitools contains ToolDef for popular tools.
 package genaitools
 
